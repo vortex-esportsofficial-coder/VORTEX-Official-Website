@@ -1,0 +1,819 @@
+
+/* =================================
+   VORTEX - PLAYERS PAGE
+================================= */
+
+/* 基本設定 */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #080b12;
+    --panel: #0d121d;
+    --blue: #1769e8;
+    --blue-light: #72baff;
+    --white: #f2f5fa;
+    --muted: #929baa;
+    --line: rgba(255, 255, 255, 0.13);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--white);
+    font-family: "Noto Sans JP", sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+
+/* =================================
+   HEADER
+================================= */
+
+.site-header {
+    height: 78px;
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #090d15;
+    border-bottom: 1px solid var(--line);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo-mark {
+    width: 29px;
+    height: 29px;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--blue);
+
+    font-size: 23px;
+    font-weight: 900;
+    font-style: italic;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        76% 100%,
+        0 100%
+    );
+}
+
+.navigation {
+    display: flex;
+    gap: 30px;
+}
+
+.navigation a {
+    color: #aeb8c8;
+    font-size: 11px;
+    font-weight: 600;
+
+    transition: color 0.2s;
+}
+
+.navigation a:hover,
+.navigation a.active {
+    color: var(--blue-light);
+}
+
+.back-link {
+    padding: 11px 14px;
+
+    border: 1px solid rgba(114, 186, 255, 0.35);
+
+    color: #aeb8c8;
+    font-size: 11px;
+    font-weight: 600;
+
+    transition: 0.2s;
+}
+
+.back-link:hover {
+    color: white;
+    border-color: var(--blue-light);
+}
+
+
+/* =================================
+   PAGE HEADING
+================================= */
+
+.page-heading {
+    min-height: 330px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 80px 12% 48px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 11, 18, 0.98),
+            rgba(8, 11, 18, 0.78) 58%,
+            rgba(8, 11, 18, 0.55)
+        ),
+        repeating-linear-gradient(
+            130deg,
+            transparent 0 100px,
+            rgba(76, 150, 255, 0.045) 101px 102px
+        ),
+        radial-gradient(
+            ellipse at 82% 35%,
+            #12386a,
+            #0b1423 46%,
+            #080b12 76%
+        );
+
+    border-bottom: 1px solid var(--line);
+}
+
+.heading-inner {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.eyebrow {
+    margin: 0;
+
+    color: var(--blue-light);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.page-heading h1 {
+    margin: 15px 0 9px;
+
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: clamp(68px, 10vw, 112px);
+    font-weight: 900;
+
+    letter-spacing: 1px;
+    line-height: 0.95;
+}
+
+.page-heading h1 span {
+    color: var(--blue-light);
+}
+
+.heading-description {
+    margin-top: 18px;
+
+    color: #b5bfce;
+    font-size: 13px;
+}
+
+.heading-meta {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 45px;
+    padding-top: 13px;
+
+    border-top: 1px solid var(--line);
+
+    color: #78879b;
+
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+
+/* =================================
+   ROSTER SECTION
+================================= */
+
+.roster-section {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    padding: 88px 7% 105px;
+}
+
+.roster-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+
+    gap: 24px;
+}
+
+.roster-top h2 {
+    margin: 8px 0 0;
+
+    font-size: clamp(30px, 4vw, 43px);
+    letter-spacing: 0.04em;
+}
+
+
+/* =================================
+   SEARCH
+================================= */
+
+.search-box {
+    width: min(280px, 100%);
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 0 2px 11px;
+
+    border-bottom: 1px solid #536174;
+}
+
+.search-icon {
+    color: var(--blue-light);
+    font-size: 23px;
+}
+
+.search-box input {
+    width: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: var(--white);
+
+    font-size: 12px;
+}
+
+.search-box input::placeholder {
+    color: #778396;
+}
+
+.search-box:focus-within {
+    border-color: var(--blue-light);
+}
+
+
+/* =================================
+   FILTER BUTTONS
+================================= */
+
+.filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    margin: 34px 0 28px;
+}
+
+.filter-button {
+    min-width: 76px;
+
+    padding: 9px 16px;
+
+    border: 1px solid var(--line);
+    background: transparent;
+
+    color: #aab5c5;
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        color 0.2s;
+}
+
+.filter-button:hover {
+    border-color: rgba(114, 186, 255, 0.6);
+    color: white;
+}
+
+.filter-button.active {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: white;
+}
+
+
+/* =================================
+   PLAYER CARDS
+================================= */
+
+.player-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+.player-card {
+    min-width: 0;
+
+    background: var(--panel);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+
+    transition:
+        border-color 0.2s,
+        transform 0.2s;
+}
+
+.player-card:hover {
+    transform: translateY(-4px);
+
+    border-color: rgba(114, 186, 255, 0.48);
+}
+
+
+/* 選手画像 */
+
+.player-visual {
+    height: 280px;
+
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    overflow: hidden;
+
+    background: #101c2e;
+}
+
+.player-visual::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(23, 105, 232, 0.22),
+            transparent 52%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(5, 9, 16, 0.35),
+            transparent 55%
+        );
+}
+
+.player-visual::after {
+    content: "V";
+
+    position: absolute;
+    right: 12px;
+    bottom: -57px;
+
+    color: rgba(114, 186, 255, 0.09);
+
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 250px;
+    font-style: italic;
+    font-weight: 900;
+}
+
+.player-visual img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.photo-placeholder {
+    position: relative;
+    z-index: 1;
+
+    color: rgba(169, 204, 244, 0.38);
+
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 82px;
+    font-style: italic;
+    font-weight: 800;
+}
+
+
+/* 選手番号 */
+
+.player-number {
+    position: absolute;
+    z-index: 2;
+
+    top: 14px;
+    left: 16px;
+
+    color: #d4e5fa;
+
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 20px;
+}
+
+
+/* 選手カテゴリー */
+
+.player-type {
+    position: absolute;
+    z-index: 2;
+
+    top: 15px;
+    right: 13px;
+
+    padding: 5px 8px;
+
+    border: 1px solid rgba(180, 215, 255, 0.32);
+
+    background: rgba(7, 13, 23, 0.55);
+
+    color: #d5e7fb;
+
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+
+/* 選手プロフィール */
+
+.player-details {
+    padding: 19px 19px 20px;
+}
+
+.player-label {
+    color: var(--blue-light);
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.player-name {
+    margin: 7px 0 13px;
+
+    font-size: 21px;
+    font-weight: 800;
+
+    overflow-wrap: anywhere;
+}
+
+.player-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.player-meta span {
+    padding: 5px 8px;
+
+    background: #151f2e;
+
+    color: #aebbd0;
+    font-size: 10px;
+}
+
+.player-bio {
+    margin: 13px 0 0;
+
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.player-social {
+    display: inline-flex;
+
+    margin-top: 15px;
+
+    color: var(--blue-light);
+    font-size: 11px;
+}
+
+.player-social:hover {
+    color: white;
+}
+
+
+/* 検索結果なし */
+
+.empty-message {
+    padding: 55px 10px;
+
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+}
+
+
+/* =================================
+   JOIN SECTION
+================================= */
+
+.join-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 30px;
+
+    padding: 65px 12%;
+
+    background: #0d1d33;
+
+    border-top: 1px solid rgba(114, 186, 255, 0.16);
+}
+
+.join-strip h2 {
+    margin: 12px 0;
+
+    font-size: clamp(21px, 3vw, 32px);
+}
+
+.join-strip p:not(.eyebrow) {
+    margin: 0;
+
+    color: #aebbd0;
+
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.join-strip > a {
+    flex: 0 0 auto;
+
+    padding: 15px 18px;
+
+    background: var(--blue);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    transition: background 0.2s;
+}
+
+.join-strip > a:hover {
+    background: #3287fa;
+}
+
+.join-strip > a span {
+    margin-left: 18px;
+    color: #d9edff;
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+.site-footer {
+    min-height: 82px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 22px 7%;
+
+    border-top: 1px solid var(--line);
+
+    color: #778396;
+}
+
+.site-footer .logo {
+    color: var(--white);
+    font-size: 15px;
+}
+
+.site-footer .logo-mark {
+    width: 25px;
+    height: 25px;
+
+    font-size: 19px;
+}
+
+.site-footer small,
+.site-footer > a:last-child {
+    font-size: 9px;
+}
+
+.site-footer > a:last-child:hover {
+    color: var(--blue-light);
+}
+
+
+/* =================================
+   RESPONSIVE - TABLET
+================================= */
+
+@media (max-width: 850px) {
+
+    .site-header {
+        height: 70px;
+        padding: 0 6%;
+    }
+
+    .page-heading {
+        padding: 75px 7% 42px;
+    }
+
+    .roster-section {
+        padding: 72px 6% 85px;
+    }
+
+    .player-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .player-visual {
+        height: 250px;
+    }
+
+    .join-strip {
+        padding: 55px 7%;
+    }
+
+}
+
+
+/* =================================
+   RESPONSIVE - MOBILE
+================================= */
+
+@media (max-width: 560px) {
+
+    .site-header {
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .logo-mark {
+        width: 26px;
+        height: 26px;
+        font-size: 20px;
+    }
+
+    .navigation {
+        gap: 13px;
+    }
+
+    .navigation a {
+        font-size: 10px;
+    }
+
+    .back-link {
+        display: none;
+    }
+
+    .page-heading {
+        min-height: 285px;
+    }
+
+    .page-heading h1 {
+        font-size: 76px;
+    }
+
+    .heading-description {
+        font-size: 12px;
+    }
+
+    .heading-meta {
+        margin-top: 35px;
+        font-size: 10px;
+    }
+
+    .roster-section {
+        padding: 62px 5% 70px;
+    }
+
+    .roster-top {
+        display: block;
+    }
+
+    .search-box {
+        width: 100%;
+        margin-top: 24px;
+    }
+
+    .filter-row {
+        gap: 7px;
+        margin-top: 27px;
+    }
+
+    .filter-button {
+        min-width: 0;
+        padding: 8px 11px;
+        font-size: 10px;
+    }
+
+    .player-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .player-card {
+        display: grid;
+        grid-template-columns: 42% 1fr;
+    }
+
+    .player-visual {
+        height: 100%;
+        min-height: 205px;
+    }
+
+    .player-visual .photo-placeholder {
+        font-size: 60px;
+    }
+
+    .player-visual::after {
+        right: -10px;
+        bottom: -35px;
+        font-size: 170px;
+    }
+
+    .player-details {
+        padding: 17px 13px;
+    }
+
+    .player-name {
+        font-size: 17px;
+    }
+
+    .player-bio {
+        font-size: 10px;
+    }
+
+    .join-strip {
+        display: block;
+        padding: 48px 6%;
+    }
+
+    .join-strip > a {
+        display: inline-block;
+        margin-top: 24px;
+    }
+
+    .site-footer {
+        flex-wrap: wrap;
+        padding: 22px 6%;
+    }
+
+    .site-footer small {
+        order: 3;
+        width: 100%;
+    }
+
+}
+
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+
+}
