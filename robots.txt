@@ -1,0 +1,8 @@
+
+User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+Sitemap: https://vortex-esportsofficial-coder.github.io/VORTEX-Official-Website/sitemap.xml
