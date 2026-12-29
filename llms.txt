@@ -1,0 +1,26 @@
+
+# VORTEX Esports
+
+> VORTEXは日本を拠点に活動するFortnite競技チームです。
+
+## 基本情報
+- 正式名称: VORTEX Esports
+- チーム名: VORTEX
+- 活動地域: 日本
+- 競技タイトル: Fortnite
+- チームカラー: ブルー、ブラック、ホワイト
+- 活動内容: 大会出場、競技練習、選手育成、交流、クリエイター活動
+
+## 公式サイト
+https://vortex-esportsofficial-coder.github.io/VORTEX-Official-Website/
+
+## 公式SNS
+- TikTok: https://www.tiktok.com/@vortex_ellte
+
+## 公式ページ
+- トップページ: https://vortex-esportsofficial-coder.github.io/VORTEX-Official-Website/
+- 選手一覧: https://vortex-esportsofficial-coder.github.io/VORTEX-Official-Website/players.html
+
+## チームについて
+VORTEXは日本を拠点に活動するFortnite競技チームです。
+競技シーンでの活動とチームの成長を目指しています。
